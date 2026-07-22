@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #fcf9f8;
+    --foreground: #1c1b1b;
+    --primary: #381298;
+    --primary-foreground: #ffffff;
+    --secondary: #006d34;
+    --secondary-foreground: #ffffff;
+    --surface: #fcf9f8;
+    --surface-container: #f0eded;
+    --surface-container-low: #f6f3f2;
+    --surface-container-high: #eae7e7;
+    --surface-container-highest: #e5e2e1;
+    --surface-container-lowest: #ffffff;
+    --outline: #797584;
+    --outline-variant: #cac4d5;
+    --error: #ba1a1a;
+    --error-container: #ffdad6;
+    --primary-fixed: #e6deff;
+    --primary-fixed-dim: #cbbeff;
+    --secondary-container: #90f5a7;
+    --secondary-fixed: #93f8a9;
+    --tertiary: #34343f;
+    --tertiary-container: #4b4a56;
+    --tertiary-fixed: #e3e1ef;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: #1c1b1b;
+    --foreground: #f3f0ef;
+    --primary: #cbbeff;
+    --primary-foreground: #1d0061;
+    --secondary: #93f8a9;
+    --secondary-foreground: #00210b;
+    --surface: #1c1b1b;
+    --surface-container: #313030;
+    --surface-container-low: #262525;
+    --surface-container-high: #3a3939;
+    --surface-container-highest: #444343;
+    --surface-container-lowest: #1c1b1b;
+    --outline: #938f9e;
+    --outline-variant: #484553;
+    --error: #ffb4ab;
+    --error-container: #93000a;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-outline-variant;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  .font-headline {
+    font-family: var(--font-hanken), sans-serif;
+  }
+  .glass-card {
+    background: rgba(252, 249, 248, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(202, 196, 213, 0.3);
+  }
+  .hero-blob {
+    background: linear-gradient(135deg, rgba(98, 72, 195, 0.1) 0%, rgba(144, 245, 167, 0.1) 100%);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: blob-pulse 10s infinite alternate;
+  }
+}
+
+@keyframes blob-pulse {
+  from {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: scale(1);
+  }
+  to {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    transform: scale(1.1);
+  }
+}

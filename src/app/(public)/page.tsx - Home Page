@@ -1,0 +1,91 @@
+import Link from "next/link"
+import { Navbar } from "@/components/layout/navbar"
+import { Footer } from "@/components/layout/footer"
+import { Button } from "@/components/ui/button"
+import { FeatureCard } from "@/components/landing/feature-card"
+import { StatsSection } from "@/components/landing/stats-section"
+import { HowItWorks } from "@/components/landing/how-it-works"
+import { CTASection } from "@/components/landing/cta-section"
+
+export default function HomePage() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        {/* Hero */}
+        <section className="relative pt-16 md:pt-20 pb-16 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full border border-primary/10">
+                <span className="material-symbols-outlined text-primary text-sm">stars</span>
+                <span className="text-sm font-semibold text-primary">Bridging Future Teachers and Schools</span>
+              </div>
+              <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                Connecting Teacher Trainees with <span className="text-secondary">Schools</span> for Meaningful Practice
+              </h1>
+              <p className="text-lg text-surface-container-highest-foreground max-w-lg">
+                TeachBridge is a platform that connects student teachers with partner schools for successful teaching practice placements.
+              </p>
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Button size="lg" asChild>
+                  <Link href="/auth/register?role=STUDENT">
+                    <span className="material-symbols-outlined mr-2">person_add</span>
+                    Register as Student
+                  </Link>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="/auth/register?role=INSTITUTION">
+                    <span className="material-symbols-outlined mr-2">school</span>
+                    Register School
+                  </Link>
+                </Button>
+              </div>
+              <div className="flex gap-6 pt-6 border-t border-outline-variant/30">
+                {["Trusted", "Transparent", "Educational"].map((item) => (
+                  <div key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <span className="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative flex justify-center">
+              <div className="hero-blob absolute w-[120%] h-[120%] -z-10" />
+              <div className="relative w-full max-w-md aspect-square rounded-[100px] overflow-hidden shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=600&fit=crop"
+                  alt="Professional educators collaborating"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-8 -right-4 md:-right-8 bg-white/90 backdrop-blur shadow-xl rounded-2xl p-4 flex items-center gap-3 animate-bounce">
+                  <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+                    <span className="material-symbols-outlined">school</span>
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">For Student Teachers</p>
+                    <p className="text-xs text-muted-foreground">Find placements easily</p>
+                  </div>
+                </div>
+                <div className="absolute bottom-12 -left-4 md:-left-8 bg-white/90 backdrop-blur shadow-xl rounded-2xl p-4 flex items-center gap-3 animate-pulse">
+                  <div className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center text-white">
+                    <span className="material-symbols-outlined">corporate_fare</span>
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">For Schools</p>
+                    <p className="text-xs text-muted-foreground">Qualified trainees</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <FeatureCard />
+        <StatsSection />
+        <HowItWorks />
+        <CTASection />
+      </main>
+      <Footer />
+    </>
+  )
+}
